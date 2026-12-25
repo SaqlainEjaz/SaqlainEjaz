@@ -1,54 +1,21 @@
-/* Basic styling for the body */
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+.card{
+  max-width:420px; margin:auto; padding:30px 25px; border-radius:10px; color:#31344b;
+  box-shadow:-6px -6px 14px #fff, 6px 6px 14px #ceced1;
+  animation:rise .7s ease .4s backwards;
 }
-/* Card styling */
-.card {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    width: 300px;
-    text-align: center;
+.card label{ display:block; margin-bottom:8px; font-weight:600; }
+.card input{
+  width:100%; margin-bottom:20px; padding:12px 16px; border:none; border-radius:30px;
+  background:#ecf0f3; color:#31344b; font-size:16px;
+  box-shadow:inset -3px -3px 7px #fff, inset 3px 3px 5px #ceced1;
 }
-header h1 {
-    margin-bottom: 20px;
-    color: #333;
+.card button{
+  padding:10px 24px; border:none; border-radius:6px; background:#ecf0f3; color:#31344b;
+  font-size:18px; cursor:pointer; transition:.3s;
+  box-shadow:-3px -3px 7px #fff, 3px 3px 5px #ceced1;
 }
-label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: bold;
-}
-
-input[type="date"] {
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    padding: 8px;
-    width: 100%;
-    box-sizing: border-box;
-    margin-bottom: 20px;
-}
-button {
-    background-color: #007bff;
-    border: none;
-    color: white;
-    padding: 10px 20px;
-    border-radius: 4px;
-    cursor: pointer;
-}
-button:hover {
-    background-color: #0056b3;
-}
-#currentAge {
-    margin-top: 20px;
-    font-size: 18px;
-    font-weight: bold;
-}
+.card button:hover{ background:#21759b; color:#fff; }
+.card button:active{ transform:scale(.95); }
+.card input:focus-visible, .card button:focus-visible{ outline:2px solid #3498bd; }
+#currentAge{ margin-top:22px; font-size:18px; font-weight:600; }
+#currentAge.show{ animation:rise .5s ease; }

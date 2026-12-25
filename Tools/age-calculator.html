@@ -1,37 +1,48 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-    <title>Age Calculator</title>
-    <link rel="stylesheet" 
-          href="../css/age-calculator.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Age Calculator - Saqlain Hub</title>
+  <link rel="stylesheet" href="../css/style.css?v=3" />
+  <link rel="stylesheet" href="../css/age-calculator.css?v=2" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
 </head>
 <body>
-    <div class="card">
-        <header>
-            <h1>AGE CALCULATOR</h1>
-        </header>
-        <div>
-            <label>Enter your Date of Birth</label><br>
-            <input id="inputDob" 
-                   type="date" 
-                   value="2000-01-01" />
-        </div>
-        <br />
-        <!-- Take the date from which age is to be calculated -->
-        <div>
-            <label>Current Date</label><br>
-            <input id="cdate"
-                   type="date" 
-                   value="" />
-        </div>
-        <br />
-        <button type="button" 
-                onclick="getDOB()">
-            Calculate
-        </button>
-        <br />
-        <div id="currentAge"></div>
-        <script src="/js/age-calculator.js"></script>
+  <nav>
+    <div class="menu">
+      <input type="checkbox" id="check" />
+      <div class="logo"><a href="../index.html">Saqlain Hub</a></div>
+      <ul>
+        <li><label class="btn cancel" for="check"><i class="fa-solid fa-xmark"></i></label></li>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#tools">Tools</a></li>
+        <li><a href="../index.html#contact">Contact Us</a></li>
+        <li><a href="../index.html#contact">Feedback</a></li>
+      </ul>
+      <label class="btn bars" for="check"><i class="fa-solid fa-bars"></i></label>
     </div>
+  </nav>
+  <div class="clock-container">
+    <div id="digital-clock"></div>
+    <span id="date-display"></span>
+  </div>
+  <main>
+    <h1>Age Calculator</h1>
+    <p>Find your exact age from your date of birth.</p>
+    <div class="card">
+      <i class="fa-solid fa-cake-candles tool-icon" aria-hidden="true"></i>
+      <label for="inputDob">Date of birth</label>
+      <input id="inputDob" type="date" value="2000-01-01" />
+      <label for="cdate">Current date</label>
+      <input id="cdate" type="date" />
+      <button type="button" id="calculate">Calculate</button>
+      <div id="currentAge" aria-live="polite"></div>
+    </div>
+  </main>
+  <footer><p>© 2026 Saqlain Hub | All Rights Reserved</p></footer>
+  <script src="../js/main.js?v=3"></script>
+  <script src="../js/age-calculator.js?v=2"></script>
 </body>
 </html>
