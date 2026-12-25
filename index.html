@@ -8,7 +8,7 @@
       content="Saqlain Hub provides free online tools like calculators, converters, and generators."
     />
     <title>Saqlain Hub - Home</title>
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css?v=3" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
@@ -16,24 +16,26 @@
   </head>
   <body>
     <nav>
-      <div class="menu">
-        <input type="checkbox" id="check" />
-        <div class="logo"><a href="index.html">Saqlain Hub</a></div>
-        <ul>
-          <label class="btn cancel" for="check">
-            <i class="fa-solid fa-xmark"></i>
-          </label>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Tools</a></li>
-          <li><a href="#">contact Us</a></li>
-          <li><a href="#">Feedback</a></li>
-        </ul>
-        <label class="btn bars" for="check"
-          ><i class="fa-solid fa-bars"></i
-        ></label>
-      </div>
-    </nav>
+  <div class="menu">
+    <input type="checkbox" id="check" />
+    <div class="logo"><a href="index.html">Saqlain Hub</a></div>
+    <ul>
+      <li>
+        <label class="btn cancel" for="check">
+          <i class="fa-solid fa-xmark"></i>
+        </label>
+      </li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#tools">Tools</a></li>
+      <li><a href="index.html#contact">Contact Us</a></li>
+      <li><a href="mailto:your@email.com?subject=Feedback">Feedback</a></li>
+    </ul>
+    <label class="btn bars" for="check">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+  </div>
+</nav>
     <div class="clock-container">
       <div id="digital-clock"></div>
       <span id="date-display"></span>
@@ -41,22 +43,38 @@
     <main>
       <h1>Welcome to Saqlain Hub</h1>
       <p>Free Online Tools for Everyone</p>
+      <input type="search" id="search" placeholder="Search tools..." aria-label="Search tools" />
 
-      <div class="tools-container">
+      <div class="tools-container" id="tools">
         <div class="tool-card">
-          <h3>Age Calculator</h3>
-          <a href="tools/age-calculator.html">Open Tool</a>
+          <i class="fa-solid fa-cake-candles tool-icon" aria-hidden="true"></i>
+          <h2>Age Calculator</h2>
+          <p>Find your exact age from your date of birth.</p>
+          <a href="tools/age-calculator.html" aria-label="Open Tool: Age Calculator">Open Tool</a>
         </div>
 
         <div class="tool-card">
-          <h3>Word Counter</h3>
-          <a href="tools/word-counter.html">Open Tool</a>
+          <i class="fa-solid fa-file-word tool-icon" aria-hidden="true"></i>
+          <h2>Word Counter</h2>
+          <p>Count the words and characters in your text.</p>
+          <a href="tools/word-counter.html" aria-label="Open Tool: Word Counter">Open Tool</a>
         </div>
       </div>
+      <p id="no-results" hidden>No tools match your search.</p>
+
+      <section class="panel reveal" id="about">
+        <h2>About Saqlain Hub</h2>
+        <p>Simple, free tools that work right in your browser.</p>
+      </section>
+      <section class="panel reveal" id="contact">
+        <h2>Contact Us</h2>
+        <p>Have an idea for a new tool? <a href="mailto:your@email.com">Email us</a>.</p>
+      </section>
     </main>
+    <button id="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
     <footer>
       <p>© 2026 Saqlain Hub | All Rights Reserved</p>
     </footer>
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=3"></script>
   </body>
 </html>

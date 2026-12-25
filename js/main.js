@@ -1,84 +1,48 @@
-// Digital Clock
-function Time() {
-
-  // Creating object of the Date class
-  var date = new Date();
-
-  // Get current hour
-  var hour = date.getHours();
-  // Get current minute
-  var minute = date.getMinutes();
-  // Get current second
-  var second = date.getSeconds();
-
-  // Variable to store AM / PM
-  var period = "";
-
-  // Assigning AM / PM according to current hour
-  if (hour >= 12) {
-    period = "PM";
-  } else {
-    period = "AM";
-  }
-
-  // Converting the hour in 12-hour format
-  if (hour == 0) {
-    hour = 12;
-  } else {
-    if (hour > 12) {
-      hour = hour - 12;
-    }
-  }
-
-  // Updating hour, minute, and second
-  // if they are less than 10
-  hour = update(hour);
-  minute = update(minute);
-  second = update(second);
-
-  // Adding time elements to the div
-  document.getElementById("digital-clock").innerText = hour + " : " + minute + " : " + second + " " + period;
-
-  // Set Timer to 1 sec (1000 ms)
-  setTimeout(Time, 1000);
+// Clock and date
+function updateClock() {
+  const now = new Date();
+  const clock = document.getElementById('digital-clock');
+  const date = document.getElementById('date-display');
+  if (clock) clock.textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  if (date) date.textContent = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 }
+updateClock();
+setInterval(updateClock, 1000);
 
-// Function to update time elements if they are less than 10
-// Append 0 before time elements if they are less than 10
-function update(t) {
-  if (t < 10) {
-    return "0" + t;
-  }
-  else {
-    return t;
-  }
-}
-
-Time();
-
-// Date
-function updateDate() {
-  // Create a new date object to get the current date
-  const today = new Date();
-
-  // Format the date into a human-readable string
-  const formattedDate = today.toLocaleDateString('en-US', {
-    weekday: 'long',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
+// Tool search
+const search = document.getElementById('search');
+search?.addEventListener('input', () => {
+  const term = search.value.trim().toLowerCase();
+  let found = 0;
+  document.querySelectorAll('.tool-card').forEach(card => {
+    card.hidden = !card.textContent.toLowerCase().includes(term);
+    if (!card.hidden) found++;
   });
+  document.getElementById('no-results').hidden = found > 0;
+});
 
-  // Get the element by its ID
-  const dataElement = document.getElementById('date-display');
+// Close the mobile menu after choosing a link
+document.querySelectorAll('.menu ul a').forEach(link =>
+  link.addEventListener('click', () => { document.getElementById('check').checked = false; })
+);
 
-  // Update the innerHTML of the element with the current date
-  if (dataElement) {
-    dataElement.innerHTML = formattedDate;
-  }
+// Fade sections in on scroll
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.remove('wait');
+      observer.unobserve(entry.target);
+    }
+  }));
+  document.querySelectorAll('.reveal').forEach(el => {
+    el.classList.add('wait');
+    observer.observe(el);
+  });
 }
 
-// Call the funtion once to display immediately
-updateDate();
-// Update the date
-setInterval(updateDate, 6000);
+// Back to top button
+const toTop = document.getElementById('to-top');
+if (toTop) {
+  window.addEventListener('scroll', () => toTop.classList.toggle('show', window.scrollY > 250));
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0 }));
+}
